@@ -1,0 +1,57 @@
+# ===========================================
+# AI助教系统 - Python依赖包
+# ===========================================
+
+# Web框架
+fastapi>=0.104.1,<=0.115.0
+uvicorn[standard]>=0.24.0,<=0.44.0
+starlette>=0.27.0,<=1.0.0
+
+# 数据验证
+pydantic>=2.5.0,<=2.12.5
+pydantic-settings>=2.1.0,<=2.13.1
+
+# 数据库
+sqlalchemy>=2.0.0,<=2.0.36
+aiosqlite>=0.19.0
+databases>=0.9.0
+alembic>=1.13.0,<=1.14.0
+
+# 认证安全
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0,<=5.0.0
+python-multipart>=0.0.6
+
+# 文件处理
+PyMuPDF>=1.23.0
+python-docx>=0.8.11
+Pillow>=10.0.0
+
+# HTTP客户端
+httpx>=0.27.0
+requests>=2.31.0
+
+# AI服务
+openai>=1.86.0,<=2.16.0
+langchain>=0.3.0,<=0.3.28
+langchain-core>=0.3.0,<=0.3.83
+langchain-openai>=0.2.0,<=0.2.14
+langgraph>=0.2.0,<=0.2.76
+
+# 异步支持
+anyio>=4.5.0
+websockets>=12.0
+
+# 缓存
+redis>=5.0.0
+
+# 系统工具
+psutil>=5.9.0
+
+# ===========================================
+# 可选依赖（根据需要安装）
+# ===========================================
+# chromadb>=1.5.7  # 向量数据库，如需知识库功能再安装
+# langchain-deepseek>=1.0.0  # DeepSeek集成（已内置支持，无需额外包）
+# python-magic>=0.4.27  # 文件类型检测（Linux）
+# python-magic-bin>=0.4.14  # 文件类型检测（Windows）

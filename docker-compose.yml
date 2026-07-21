@@ -1,0 +1,75 @@
+# ===========================================
+# AI助教系统 - Docker Compose 生产部署配置
+# 架构：backend（含前端 dist）+ redis
+# ===========================================
+# 启动:        docker compose up -d --build
+# 查看日志:    docker compose logs -f backend
+# 停止:        docker compose down
+# 重建镜像:    docker compose build --no-cache
+# 查看状态:    docker compose ps
+# ===========================================
+
+services:
+  # ---------- Redis 缓存 ----------
+  redis:
+    image: redis:7-alpine
+    container_name: ai-tutor-redis
+    restart: unless-stopped
+    # 不对外暴露端口，仅容器内网络可见（backend 通过 redis://:密码@redis:6379/0 访问）
+    expose:
+      - "6379"
+    volumes:
+      - redis_data:/data
+    # 开启 AOF 持久化 + 密码认证（生产环境必须设置密码）
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-aitutor_redis_dev_2026}
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-aitutor_redis_dev_2026}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - ai-tutor-net
+
+  # ---------- 后端 + 前端 ----------
+  backend:
+    build:
+      context: .                # 项目根目录（为了能 COPY frontend-vue/）
+      dockerfile: backend/Dockerfile
+    image: ai-tutor-backend:latest
+    container_name: ai-tutor-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"             # 对外暴露 8000（前端 dist + API 都在这里）
+    env_file:
+      - ./backend/.env
+    environment:
+      # 覆盖 .env 中的开发配置，强制生产模式
+      - DEBUG=False
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-aitutor_redis_dev_2026}@redis:6379/0
+      - DATABASE_URL=sqlite:///./data/ai_tutor_system.db
+    volumes:
+      - backend_data:/app/data        # SQLite 数据库持久化
+      - backend_uploads:/app/uploads  # 上传文件持久化
+      - backend_logs:/app/logs        # 日志持久化
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # 用 /health 端点（无需认证），不再依赖 /api/settings/public
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - ai-tutor-net
+
+volumes:
+  redis_data:
+  backend_data:
+  backend_uploads:
+  backend_logs:
+
+networks:
+  ai-tutor-net:
+    driver: bridge

@@ -1,0 +1,93 @@
+/* ==========================================================================
+   数字媒体学院（计算机学院） · AI 智能导学与大模型创新平台（Sunlight Apricot 晨曦暖橙主题设计系统）
+   ========================================================================== */
+
+:root {
+  /* 核心主色阶 (College Apricot & Sunset Orange) */
+  --color-primary: #FF8A00;             /* 品牌主橙 */
+  --color-primary-light: #FFB03A;       /* 杏桃橙 */
+  --color-primary-dark: #E66A00;        /* 焦糖橙 */
+  --color-primary-glow: rgba(255, 138, 0, 0.28); /* 暖橙发光光晕 */
+  --color-primary-tint: #FFF3E6;        /* 极浅橘色衬底 */
+  
+  /* 辅色与功能色 */
+  --color-accent: #00C49F;              /* 翡翠绿辅色（完成/正确） */
+  --color-warning: #FFB03A;             /* 琥珀金警示 */
+  --color-danger: #FF5252;              /* 错题/危急提示 */
+  --color-info: #5B8FF9;                /* 信息蓝 */
+
+  /* 文字与字色层级 */
+  --text-main: #2C241B;                 /* 深焙炭黑（主标题） */
+  --text-regular: #594D41;              /* 正文主体黑灰 */
+  --text-muted: #968A7C;                /* 次要提示灰 */
+  --text-light: #C8BFA8;                /* 禁用及轻占位符灰 */
+
+  /* 页面底色与画布底纹 (Warm Pearl Canvas) */
+  --bg-canvas: #FFFBF7;                 /* 珍珠奶油底灰白 */
+  --bg-surface: #FFFFFF;                /* 卡片纯白 */
+  --bg-surface-glass: rgba(255, 255, 255, 0.82); /* 毛玻璃卡片半透层 */
+  --bg-sidebar-glass: rgba(255, 253, 250, 0.92); /* 侧边栏毛玻璃 */
+  
+  /* 边框与阴影 (Bento Box Elevation) */
+  --border-glass: rgba(255, 176, 58, 0.22);      /* 暖橙微光卡片描边 */
+  --border-subtle: rgba(235, 225, 215, 0.7);     /* 普通分割线 */
+  --shadow-bento: 0 12px 32px -8px rgba(255, 138, 0, 0.1), 0 4px 12px -4px rgba(44, 36, 27, 0.05);
+  --shadow-hover: 0 18px 42px -10px rgba(255, 138, 0, 0.22), 0 6px 16px -6px rgba(44, 36, 27, 0.08);
+  --shadow-glow: 0 0 20px rgba(255, 138, 0, 0.4);
+
+  /* 空间与圆角设计变量 (Corner Radius & Spacing) */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-bento: 24px;
+  
+  /* 渐变样式库 */
+  --gradient-primary: linear-gradient(135deg, #FF8A00 0%, #FFB03A 100%);
+  --gradient-warm-card: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 251, 247, 0.85) 100%);
+  --gradient-amber-glow: radial-gradient(circle at top right, rgba(255, 176, 58, 0.18) 0%, transparent 70%);
+}
+
+/* 全局基础排版与重置 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--border-glass) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 覆盖 Element Plus 局部主题样式到主色橘调 */
+.el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  box-shadow: 0 4px 14px var(--color-primary-glow) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.el-button--primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(255, 138, 0, 0.45) !important;
+}
+
+/* 美化全局滚动条为暖橘灰条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 176, 58, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

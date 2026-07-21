@@ -1,0 +1,49 @@
+# Python 缓存
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.mypy_cache
+**/*.egg-info
+
+# 虚拟环境
+**/.venv
+**/venv
+**/env
+
+# 运行时数据（容器内重新生成）
+backend/logs/*
+backend/uploads/*
+backend/temp_code/*
+backend/data/*
+backend/ai_tutor_system.db
+
+# Node 缓存（多阶段构建会在容器内重新 npm ci）
+frontend-vue/node_modules
+frontend-vue/dist
+
+# Git/IDE
+**/.git
+**/.vscode
+**/.idea
+**/*.swp
+
+# Docker 自身
+backend/Dockerfile
+backend/.dockerignore
+
+# 文档
+*.md
+README*
+
+# 敏感配置（绝不打入镜像，运行时通过 docker-compose env_file 注入）
+**/.env
+**/.env.*
+!**/.env.example
+**/credentials.json
+**/*.pem
+**/*.key
+
+# 本地启动脚本（容器内不需要）
+start_server.py
+start_system.bat
